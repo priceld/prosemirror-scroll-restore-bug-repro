@@ -1,0 +1,36 @@
+{
+  "name": "minimal-scroll-restore-bug-repro",
+  "version": "0.0.1",
+  "description": "A minimal reproduction for a scroll-restore bug in prosemirror-view",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "vite src",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "lint": "eslint . && prettier --check . && npm run typecheck",
+    "fix": "eslint --fix . && prettier --write ."
+  },
+  "dependencies": {
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.25.4",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-transform": "^1.10.5",
+    "prosemirror-view": "^1.41.4",
+    "prosemirror-commands": "^1.7.1",
+    "prosemirror-example-setup": "^1.2.3",
+    "prosemirror-gapcursor": "^1.4.0",
+    "prosemirror-menu": "^1.2.5",
+    "prosemirror-schema-basic": "^1.2.4",
+    "prosemirror-test-builder": "^1.1.1",
+    "prosemirror-tables": "*"
+  },
+  "devDependencies": {
+    "@ocavue/eslint-config": "^3.8.0",
+    "@ocavue/tsconfig": "^0.6.2",
+    "eslint": "^9.39.2",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
+  }
+}
