@@ -240,11 +240,11 @@
 </p>
 <p>
   In the case of "Content 1", the first node is a heading (we'll call it
-  <i>H</i>). So when switching to "Content 2", the scroll stack contains a
-  reference to <i>H</i> (remember the update has not happened yet) and when the
-  scroll stack is restored (after the update finishes), this DOM element now
+  <var>H</var>). So when switching to "Content 2", the scroll stack contains a
+  reference to <var>H</var> (remember the update has not happened yet) and when
+  the scroll stack is restored (after the update finishes), this DOM element now
   points to the heading of "Content 2" whose position relative to the viewport
-  is very different than <i>H</i>, thus when the scroll is restored, the
+  is very different than <var>H</var>, thus when the scroll is restored, the
   adjustment mentioned previously causes everything to be scrolled by an
   incorrect amount.
 </p>
