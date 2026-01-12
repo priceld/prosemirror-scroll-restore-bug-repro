@@ -14,11 +14,15 @@ const schema = new Schema({
   marks: baseSchema.spec.marks,
 });
 
-const contentElement = document.querySelector('#content-1');
-if (!contentElement) {
-  throw new Error('Failed to find #content-1');
+function loadContent(contentId: string) {
+  const contentElement = document.querySelector(`#${contentId}`);
+  if (!contentElement) {
+    throw new Error(`Failed to find #${contentId}`);
+  }
+  return DOMParser.fromSchema(schema).parse(contentElement);
 }
-const doc = DOMParser.fromSchema(schema).parse(contentElement);
+
+const doc = loadContent('content-1');
 
 let state = EditorState.create({
   doc,
@@ -33,10 +37,34 @@ const view = new EditorView(document.querySelector('#editor'), {
   editable: () => false,
 });
 
-declare global {
-  interface Window {
-    view?: EditorView;
+// Register tab button click handlers
+const tabButtons = document.querySelectorAll('.tab-button');
+tabButtons.forEach((button) => {
+  button.addEventListener('click', (e) => {
+    if (!(e.target instanceof HTMLButtonElement)) return;
+    const target = e.target;
+    const contentId = target.dataset.content;
+
+    if (!contentId) return;
+
+    // Update active tab styling
+    tabButtons.forEach((btn) => btn.classList.remove('active'));
+    target.classList.add('active');
+
+    const newDoc = loadContent(contentId);
+
+    const tr = view.state.tr.replaceWith(
+      0,
+      view.state.doc.content.size,
+      newDoc.content,
+    );
+    view.dispatch(tr);
+  });
+});
+
+if (view.dom.style.overflowAnchor != null) {
+  const warning = document.querySelector('#warning');
+  if (warning instanceof HTMLElement) {
+    warning.style.display = 'block';
   }
 }
-
-window.view = view;

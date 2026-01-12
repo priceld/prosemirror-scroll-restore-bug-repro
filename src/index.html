@@ -11,6 +11,34 @@
   .ProseMirror {
     padding: 5px 15px;
   }
+
+  .tabs {
+    display: flex;
+    margin: 20px 0;
+    border-bottom: 2px solid #ddd;
+  }
+
+  .tab-button {
+    padding: 10px 20px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: Georgia;
+    font-weight: bold;
+    margin-bottom: -2px;
+    position: relative;
+  }
+
+  .tab-button:hover {
+    background: #f0f0f0;
+  }
+
+  .tab-button.active {
+    border-bottom-color: #007bff;
+    color: #007bff;
+  }
 </style>
 
 <h1>Demo</h1>
@@ -34,6 +62,13 @@
     consequat ipsum in anim eiusmod duis elit reprehenderit id labore occaecat.
   </p>
   <h2>Header: note this comes second</h2>
+</div>
+
+<div style="display: none" id="warning">Test</div>
+
+<div class="tabs">
+  <button class="tab-button active" data-content="content-1">Content 1</button>
+  <button class="tab-button" data-content="content-2">Content 2</button>
 </div>
 
 <div id="editor"></div>
