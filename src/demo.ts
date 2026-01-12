@@ -24,6 +24,8 @@ function loadContent(contentId: string) {
 
 const doc = loadContent('content-1');
 
+let workaround = false;
+
 let state = EditorState.create({
   doc,
   plugins: exampleSetup({
@@ -53,18 +55,32 @@ tabButtons.forEach((button) => {
 
     const newDoc = loadContent(contentId);
 
-    const tr = view.state.tr.replaceWith(
-      0,
-      view.state.doc.content.size,
-      newDoc.content,
-    );
-    view.dispatch(tr);
+    if (!workaround) {
+      const tr = view.state.tr.replaceWith(
+        0,
+        view.state.doc.content.size,
+        newDoc.content,
+      );
+      view.dispatch(tr);
+    } else {
+      const newState = EditorState.create({
+        doc: newDoc,
+        plugins: exampleSetup({
+          schema,
+          menuBar: false,
+        }),
+      });
+      view.updateState(newState);
+    }
   });
 });
 
-if (view.dom.style.overflowAnchor != null) {
-  const warning = document.querySelector('#warning');
-  if (warning instanceof HTMLElement) {
-    warning.style.display = 'block';
-  }
+// Register workaround checkbox handler
+const workaroundCheckbox = document.querySelector('#workaround-checkbox');
+if (workaroundCheckbox instanceof HTMLInputElement) {
+  workaroundCheckbox.addEventListener('change', (e) => {
+    if (e.target instanceof HTMLInputElement) {
+      workaround = e.target.checked;
+    }
+  });
 }

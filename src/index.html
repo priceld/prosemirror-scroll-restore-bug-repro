@@ -40,7 +40,18 @@
     color: #007bff;
   }
 
+  .tab-button.secondary {
+    font-size: 14px;
+    opacity: 0.6;
+    font-weight: normal;
+  }
+
+  .tab-button.secondary:hover {
+    opacity: 0.8;
+  }
+
   #warning {
+    display: none;
     background: #fff3cd;
     border: 1px solid #ffc107;
     border-left: 4px solid #ffc107;
@@ -55,9 +66,75 @@
   #warning strong {
     color: #664d03;
   }
+
+  @supports (overflow-anchor: auto) {
+    #warning {
+      display: block;
+    }
+  }
+
+  .footnote-ref {
+    color: #007bff;
+    text-decoration: none;
+  }
+
+  .footnote-ref:hover {
+    text-decoration: underline;
+  }
+
+  .footnotes {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    font-size: 0.9em;
+  }
+
+  .footnote {
+    margin-bottom: 10px;
+  }
+
+  .footnote-return {
+    color: #007bff;
+    text-decoration: none;
+    margin-left: 5px;
+  }
+
+  .footnote-return:hover {
+    text-decoration: underline;
+  }
+
+  .section-divider {
+    margin: 40px 0;
+    border: none;
+    border-top: 2px solid #ddd;
+    position: relative;
+  }
+
+  .section-divider::after {
+    content: '⋯';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 0 15px;
+    color: #999;
+    font-size: 20px;
+    letter-spacing: 8px;
+  }
 </style>
 
 <h1>Demo</h1>
+
+<p>
+  This page is intended to demonstrate a bug in ProseMirror's scroll restoration
+  logic<sup>[<a href="#fn1" id="ref1" class="footnote-ref">1</a>]</sup>.
+</p>
+<p>
+  To reproduce, resize the browser window so there is a vertical scrollbar.
+  Then, switch between the two different types of browser content and you should
+  observe that the browser's scroll position changes as you switch.
+</p>
 
 <div style="display: none" id="content-1">
   <h2>Header: note this comes first</h2>
@@ -68,6 +145,15 @@
     minim elit non. Commodo culpa tempor enim exercitation elit enim est
     adipisicing et dolor adipisicing est deserunt. Magna culpa eiusmod dolore.
   </p>
+  <p>
+    Laboris incididunt laboris excepteur incididunt. Laboris excepteur
+    reprehenderit officia occaecat. Nisi laboris dolor incididunt sint
+    consectetur cillum. Labore nisi incididunt cupidatat laborum excepteur
+    laboris. Labore pariatur exercitation officia Lorem excepteur minim
+    consectetur. Laboris nisi amet ullamco cupidatat excepteur sint laboris
+    exercitation. Nisi aliqua incididunt enim occaecat Lorem excepteur
+    consectetur esse.
+  </p>
 </div>
 <div style="display: none" id="content-2">
   <p>
@@ -77,21 +163,154 @@
     sit. Commodo ad nostrud quis duis ullamco magna et consectetur cupidatat. Ex
     consequat ipsum in anim eiusmod duis elit reprehenderit id labore occaecat.
   </p>
+  <p>
+    Laboris incididunt laboris excepteur incididunt. Laboris excepteur
+    reprehenderit officia occaecat. Nisi laboris dolor incididunt sint
+    consectetur cillum. Labore nisi incididunt cupidatat laborum excepteur
+    laboris. Labore pariatur exercitation officia Lorem excepteur minim
+    consectetur. Laboris nisi amet ullamco cupidatat excepteur sint laboris
+    exercitation. Nisi aliqua incididunt enim occaecat Lorem excepteur
+    consectetur esse.
+  </p>
   <h2>Header: note this comes second</h2>
 </div>
+<div style="display: none" id="content-3">
+  <p>
+    Eiusmod aliquip eiusmod consectetur. Consequat ullamco veniam nisi labore
+    consectetur sunt. Dolor et sint enim voluptate esse ea eiusmod aute tempor
+    cillum. Laboris et cupidatat eu amet ipsum fugiat et aute incididunt non
+    minim elit non. Commodo culpa tempor enim exercitation elit enim est
+    adipisicing et dolor adipisicing est deserunt. Magna culpa eiusmod dolore.
+  </p>
+  <p>
+    Laboris incididunt laboris excepteur incididunt. Laboris excepteur
+    reprehenderit officia occaecat. Nisi laboris dolor incididunt sint
+    consectetur cillum. Labore nisi incididunt cupidatat laborum excepteur
+    laboris. Labore pariatur exercitation officia Lorem excepteur minim
+    consectetur. Laboris nisi amet ullamco cupidatat excepteur sint laboris
+    exercitation. Nisi aliqua incididunt enim occaecat Lorem excepteur
+    consectetur esse.
+  </p>
+</div>
+<div style="display: none" id="content-4">
+  <p>
+    Eiusmod aliquip eiusmod consectetur. Consequat ullamco veniam nisi labore
+    consectetur sunt. Dolor et sint enim voluptate esse ea eiusmod aute tempor
+    cillum. Laboris et cupidatat eu amet ipsum fugiat et aute incididunt non
+    minim elit non. Commodo culpa tempor enim exercitation elit enim est
+    adipisicing et dolor adipisicing est deserunt. Magna culpa eiusmod dolore.
+  </p>
+  <p>
+    Laboris incididunt laboris excepteur incididunt. Laboris excepteur
+    reprehenderit officia occaecat. Nisi laboris dolor incididunt sint
+    consectetur cillum. Labore nisi incididunt cupidatat laborum excepteur
+    laboris. Labore pariatur exercitation officia Lorem excepteur minim
+    consectetur. Laboris nisi amet ullamco cupidatat excepteur sint laboris
+    exercitation. Nisi aliqua incididunt enim occaecat Lorem excepteur
+    consectetur esse.
+  </p>
+</div>
 
-<div style="display: none" id="warning">
+<div id="warning">
   <strong>Note:</strong> The current browser appears to support the
-  <code>overflow-anchor</code> CSS property and so the bug will not be
-  reproducible. Please use a browser (Safari) that does not support
-  <code>overflow-anchor</code> to see the issue.
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-anchor"
+    ><code>overflow-anchor</code> CSS property</a
+  >
+  and so the bug will not be reproducible. Please use a browser that does not
+  support <code>overflow-anchor</code> to see the issue.
 </div>
 
 <div class="tabs">
   <button class="tab-button active" data-content="content-1">Content 1</button>
   <button class="tab-button" data-content="content-2">Content 2</button>
+  <button class="tab-button secondary" data-content="content-3">
+    Content 3
+  </button>
+  <button class="tab-button secondary" data-content="content-4">
+    Content 4
+  </button>
 </div>
 
 <div id="editor"></div>
 
-<script type="module" src="./demo.ts"></script>
+<hr class="section-divider" />
+
+<h3>Why does this happen?</h3>
+<p>
+  From what I can tell, when the ProseMirror view starts to update, it saves a
+  "stack" of scroll positions starting with the first node in the editor, all
+  the way up to the root of the document. This "stack" is an array of objects
+  that each contain a DOM node and the scroll position of that node before the
+  update started<sup>[<a href="#fn2" id="ref2" class="footnote-ref">2</a>]</sup
+  >.
+</p>
+<p>
+  When the update is finished, it attempts to restore the scroll position of the
+  entire stack but it adds an additional adjustment: the latest position of the
+  first node in the editor<sup
+    >[<a href="#fn3" id="ref3" class="footnote-ref">3</a>]</sup
+  >.
+</p>
+<p>
+  In the case of "Content 1", the first node is a heading (we'll call it
+  <i>H</i>). So when switching to "Content 2", the scroll stack contains a
+  reference to <i>H</i> (remember the update has not happened yet) and when the
+  scroll stack is restored (after the update finishes), this DOM element now
+  points to the heading of "Content 2" whose position relative to the viewport
+  is very different than <i>H</i>, thus when the scroll is restored, the
+  adjustment mentioned previously causes everything to be scrolled by an
+  incorrect amount.
+</p>
+<p>
+  If this sounds wrong to you, you are not alone. I would not have expected the
+  DOM reference to still be valid after the content updates. My best guess is
+  that, as an optimization, ProseMirror will re-use DOM nodes that already exist
+  when updating rather than destroy and re-create them.
+</p>
+<p>
+  As a way of supporting my claim, however, try switching between "Content 3"
+  and "Content 4" where the first node is a paragraph in both cases. In this
+  situation, the viewport is not scrolled because the first node in both
+  contents is a paragraph and so the position relative to the viewport is the
+  same.
+</p>
+
+<h3>Workaround</h3>
+<p>
+  The simplest work around is to completely destroy the editor state and
+  re-create it. To see this for yourself, enable the workaround with the
+  following checkbox:
+</p>
+<p>
+  <label>
+    <input type="checkbox" id="workaround-checkbox" />
+    Enable workaround (destroy and re-create editor state)
+  </label>
+</p>
+
+<div class="footnotes">
+  <div class="footnote" id="fn1">
+    [1] which I believe comes from
+    <a
+      href="https://github.com/ProseMirror/prosemirror-view/blob/76c7c47f03730b18397b94bd269ece8a9cb7f486/src/index.ts#L182"
+      >here</a
+    ><a href="#ref1" class="footnote-return">↩</a>
+  </div>
+  <div class="footnote" id="fn2">
+    [2]
+    <a
+      href="https://github.com/ProseMirror/prosemirror-view/blob/76c7c47f03730b18397b94bd269ece8a9cb7f486/src/domcoords.ts#L94-L101"
+      >source</a
+    ><a href="#ref2" class="footnote-return">↩</a>
+  </div>
+  <div class="footnote" id="fn3">
+    [3]
+    <a
+      href="https://github.com/ProseMirror/prosemirror-view/blob/76c7c47f03730b18397b94bd269ece8a9cb7f486/src/domcoords.ts#L110"
+      >source</a
+    ><a href="#ref3" class="footnote-return">↩</a>
+  </div>
+
+  <script type="module" src="./demo.ts"></script>
+</div>
