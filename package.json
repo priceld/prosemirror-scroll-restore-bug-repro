@@ -22,8 +22,7 @@
     "prosemirror-gapcursor": "^1.4.0",
     "prosemirror-menu": "^1.2.5",
     "prosemirror-schema-basic": "^1.2.4",
-    "prosemirror-test-builder": "^1.1.1",
-    "prosemirror-tables": "*"
+    "prosemirror-test-builder": "^1.1.1"
   },
   "devDependencies": {
     "@ocavue/eslint-config": "^3.8.0",
